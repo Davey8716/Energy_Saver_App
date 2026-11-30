@@ -1,13 +1,10 @@
 # Energy Saver App
 
-A very simple Windows utility 11 designed to save a few clicks when toggling
-Energy Saver. It is intended to be built as a small executable that runs once,
-toggles the Energy Saver tile in Quick Settings, and exits.
+A small Windows utility that toggles Energy Saver once and exits.
 
 ## Requirements
 
-- Windows with the Energy Saver tile available in Quick Settings
-- [AutoHotkey v2](https://www.autohotkey.com/)
+- Windows 11 with Energy Saver support
 - Python 3 when running from source
 
 ## Run from source
@@ -18,26 +15,13 @@ python main.py
 
 ## Use as an executable
 
-Build `main.py` with your preferred Python-to-EXE tool. Keep
-`EnergySaver.ahk` beside the resulting executable:
-
-```text
-Energy_Saver_App/
-├── Energy_Saver_App.exe
-└── EnergySaver.ahk
-```
-
-AutoHotkey v2 must remain installed. The app locates it automatically and
-caches its installation path in `config.json`.
+Build `main.py` with your preferred Python-to-EXE tool. No AutoHotkey installation or script is required.
 
 ## How it works
 
-Each launch runs `EnergySaver.ahk`, which opens Windows Quick Settings and uses
-keyboard navigation to toggle the Energy Saver tile. The app does not store or
-infer the current Energy Saver state; Windows remains the source of truth.
+The app reads the current Energy Saver state from Windows, requests the opposite state through a native Windows notification, and checks that the state changed. It displays an error if the request fails or cannot be confirmed.
 
-Because the automation relies on the Quick Settings layout and timing, changes
-to that layout may require updating the AutoHotkey script.
+The notification interface and registry state are undocumented Windows implementation details. They were tested on this PC but may change in a future Windows update or behave differently on other devices.
 
 ## License
 
